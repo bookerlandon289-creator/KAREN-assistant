@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#030a18">
+<title>K.A.R.E.N. — Android Interface</title>
+<style>
+:root{color-scheme:dark;--bg:#030918;--panel:rgba(7,24,49,.78);--line:#287fcb88;--blue:#168dff;--cyan:#83efff;--text:#eaf7ff;--muted:#9bbbd4}*{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 42%,#0b3160 0,#061a37 34%,var(--bg) 75%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}.app{min-height:100svh;max-width:560px;margin:auto;padding:env(safe-area-inset-top) 18px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;position:relative}.top{width:100%;text-align:center;padding:20px 0 13px;border-bottom:1px solid #168dff44}.brand{font-size:clamp(29px,8vw,42px);font-weight:800;letter-spacing:.19em;text-shadow:0 0 10px #58caff,0 0 26px #087bff}.tag{font-size:9px;letter-spacing:.12em;color:#8bdcff;margin-top:5px}.toprow{position:absolute;top:17px;left:0;right:0;display:flex;justify-content:space-between;color:#8fb8d7;font-size:11px;pointer-events:none}.statusline{width:100%;margin-top:15px;padding:12px 14px;text-align:center;border:1px solid var(--line);border-radius:15px;background:var(--panel);box-shadow:0 0 22px #007bff1c}.status{font-size:17px;font-weight:700;color:#b8efff}.hint{font-size:12px;color:var(--muted);margin-top:4px;min-height:18px}.stage{width:min(77vw,340px);aspect-ratio:1;margin:clamp(22px,5vh,42px) auto 14px;position:relative;display:grid;place-items:center;isolation:isolate}.orb{width:68%;height:68%;border-radius:50%;position:relative;background:radial-gradient(circle at 32% 23%,#e1ffff 0 1%,#6bdfff 4%,#1474ce 17%,#07336d 38%,#03142d 68%,#010713 78%);border:2px solid #a2f5ff;box-shadow:0 0 12px #fff,0 0 32px #168dff,0 0 85px #087bff88,inset -17px -20px 34px #00102b,inset 10px 8px 25px #b1f7ff99;animation:float 5s ease-in-out infinite}.orb:before,.orb:after{content:"";position:absolute;inset:8%;border-radius:50%;border:2px solid #75eaffaa;transform:rotate(-25deg) scaleY(.43);box-shadow:0 0 14px #168dff;animation:orbit 9s linear infinite}.orb:after{inset:18% -8%;transform:rotate(35deg) scaleY(.42);animation-duration:6s;animation-direction:reverse;border-color:#24aaffcc}.core{position:absolute;inset:30%;border-radius:50%;background:radial-gradient(circle,#d6ffff 0,#168dff 22%,#0750a5 48%,transparent 73%);filter:blur(5px);opacity:.8;animation:core 3s ease-in-out infinite}.ring{position:absolute;inset:-8%;border:1px solid #168dff66;border-radius:50%;box-shadow:0 0 18px #168dff33;animation:ring 12s linear infinite}.ring.two{inset:-16%;border-style:dashed;opacity:.55;animation-duration:28s;animation-direction:reverse}.ring.three{inset:3%;border-color:#8ceeff33;animation-duration:18s;animation-direction:reverse}.wave{position:absolute;left:-20%;right:-20%;top:49%;height:2px;background:#a5fbff;box-shadow:0 0 12px #5ceaff,0 0 30px #168dff;opacity:0}.wave:before{content:"";display:block;width:100%;height:34px;transform:translateY(-16px);background:repeating-linear-gradient(90deg,transparent 0 8px,#60eaff 9px 11px,transparent 12px 18px);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}.platform{position:absolute;width:112%;height:23%;bottom:-3%;border:2px solid #168dff88;border-radius:50%;transform:perspective(300px) rotateX(62deg);box-shadow:0 0 14px #168dff,inset 0 0 22px #168dff66}.platform:before{content:"";position:absolute;inset:18%;border:1px solid #5ceaff88;border-radius:50%}.orbstate{position:absolute;bottom:-30px;font-size:10px;letter-spacing:.22em;color:#7ddfff;text-transform:uppercase}.controls{display:flex;align-items:center;justify-content:center;gap:clamp(26px,9vw,52px);width:100%;padding:26px 0 8px}.control{border:1px solid #36baff;background:#061a38;color:#bff5ff;border-radius:50%;width:52px;height:52px;display:grid;place-items:center;font-size:21px;box-shadow:0 0 16px #087bff55;cursor:pointer}.mic{width:82px;height:82px;font-size:31px;border:2px solid #85edff;box-shadow:0 0 12px #fff,0 0 32px #168dff;background:radial-gradient(circle,#147fe2,#041b42 70%)}button:focus-visible,input:focus-visible{outline:3px solid white;outline-offset:3px}.label{text-align:center;color:#80dfff;font-size:12px;margin-top:7px}.transcript{width:100%;min-height:38px;max-height:90px;overflow:auto;text-align:center;color:#d5efff;font-size:13px;padding:8px 5px}.composer{width:100%;display:flex;gap:8px;margin:8px 0}.composer input{min-width:0;flex:1;border:1px solid var(--line);border-radius:14px;background:#061a34;color:white;padding:13px;font-size:14px}.send{border:1px solid #4dcaff;border-radius:14px;background:#0a3970;color:#eafaff;padding:0 16px;font-weight:700}.quick{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%;margin:4px 0 12px}.chip{border:1px solid #287fcb88;background:#071a34;color:#b9eaff;border-radius:20px;padding:8px 11px;font-size:11px}.chip.primary{border-color:#74eaff;background:linear-gradient(135deg,#0b4c8a,#09264c);box-shadow:0 0 14px #168dff55;font-weight:700}.chip:disabled{opacity:.55}.panel{display:none;width:100%;padding:14px;margin:8px 0;background:var(--panel);border:1px solid var(--line);border-radius:14px;font-size:13px;color:#ccecff}.panel.show{display:block}.panel h3{margin:0 0 10px;font-size:14px}.settingrow{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid #287fcb44}.settingrow select{background:#061a34;color:white;border:1px solid var(--line);border-radius:8px;padding:7px}.small{color:#8fbad8;font-size:11px;line-height:1.5}.footer{font-size:11px;color:#80dfff;letter-spacing:.06em;text-align:center;margin-top:auto;padding:12px 0 2px}.dot{display:inline-block;width:7px;height:7px;background:#4de6b4;border-radius:50%;box-shadow:0 0 8px #4de6b4;margin-right:6px}
+body[data-state=listening] .orb{animation:listen .72s ease-in-out infinite alternate;filter:brightness(1.28) saturate(1.35);box-shadow:0 0 24px #fff,0 0 55px #20cfff,0 0 125px #087bff,inset 0 0 35px #a9faff}body[data-state=listening] .core{animation:coreListen .72s ease-in-out infinite alternate;opacity:1}body[data-state=listening] .wave{opacity:1;animation:pulse .45s ease-in-out infinite alternate}body[data-state=listening] .ring{border-width:3px;animation-duration:3s}body[data-state=speaking] .orb{animation:speak .48s ease-in-out infinite alternate;filter:brightness(1.38) saturate(1.5)}body[data-state=speaking] .core{animation:coreSpeak .48s ease-in-out infinite alternate;opacity:1}body[data-state=speaking] .wave{opacity:1;animation:pulse .28s ease-in-out infinite alternate}body[data-state=speaking] .ring{animation-duration:4s;box-shadow:0 0 28px #35dfff}body[data-state=processing] .orb{animation:think 1.35s ease-in-out infinite;filter:hue-rotate(16deg) brightness(1.18)}body[data-state=processing] .core{animation:coreThink 1s ease-in-out infinite alternate;opacity:1}body[data-state=processing] .ring{border-width:3px;animation-duration:1.7s;opacity:1}body[data-state=processing] .ring.two{animation-duration:2.3s}body[data-state=processing] .ring.three{animation-duration:1.2s}body[data-state=idle] .orb{animation:float 5s ease-in-out infinite}body[data-state=idle] .core{animation:core 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}@keyframes orbit{to{rotate:360deg}}@keyframes ring{to{rotate:360deg}}@keyframes core{50%{transform:scale(1.18);opacity:1}}@keyframes listen{to{transform:scale(1.10) rotate(2deg)}}@keyframes speak{to{transform:scale(1.075);filter:brightness(1.55)}}@keyframes think{0%,100%{transform:scale(.96) rotate(-2deg)}50%{transform:scale(1.045) rotate(2deg)}}@keyframes coreListen{to{transform:scale(1.5);filter:blur(8px)}}@keyframes coreSpeak{to{transform:scale(1.8);filter:blur(11px)}}@keyframes coreThink{to{transform:scale(.55);filter:blur(2px);opacity:.45}}@keyframes pulse{to{transform:scaleY(7);opacity:.8}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+/* K.A.R.E.N. cinematic startup */
+#startup{
+  position:fixed;inset:0;z-index:9999;display:grid;place-items:center;
+  padding:24px;background:radial-gradient(circle at 50% 45%,#092c56 0,#04152d 38%,#010611 78%);
+  color:#eafaff;opacity:1;visibility:visible;transition:opacity .9s ease,visibility .9s ease;
+  overflow:hidden
+}
+#startup::before,#startup::after{content:"";position:absolute;inset:-30%;pointer-events:none}
+#startup::before{background:repeating-linear-gradient(0deg,transparent 0 3px,#42caff08 4px 5px);animation:startupScan 7s linear infinite}
+#startup::after{background:radial-gradient(ellipse at center,transparent 25%,#0009 78%);opacity:.8}
+#startup.done{opacity:0;visibility:hidden;pointer-events:none}
+.startup-inner{position:relative;z-index:1;width:min(100%,430px);display:flex;flex-direction:column;align-items:center;text-align:center}
+.startup-mark{font-size:clamp(27px,8vw,39px);font-weight:800;letter-spacing:.22em;text-shadow:0 0 12px #58caff,0 0 34px #087bff;opacity:0;animation:startupText .8s .2s forwards}
+.startup-sub{font-size:9px;letter-spacing:.19em;color:#83dfff;margin-top:8px;opacity:0;animation:startupText .8s .55s forwards}
+.startup-reactor{width:min(57vw,220px);aspect-ratio:1;position:relative;margin:36px 0 25px;display:grid;place-items:center}
+.startup-reactor .shell{position:absolute;inset:13%;border-radius:50%;border:1px solid #4fcfff99;box-shadow:0 0 20px #168dff66,inset 0 0 25px #168dff44;transform:scale(.15);opacity:0;animation:reactorWake 1.5s .65s cubic-bezier(.2,.8,.2,1) forwards}
+.startup-reactor .shell::before,.startup-reactor .shell::after{content:"";position:absolute;inset:-13%;border:2px solid transparent;border-top-color:#9af5ff;border-bottom-color:#168dff;border-radius:50%;filter:drop-shadow(0 0 7px #168dff);animation:reactorSpin 5s linear infinite}
+.startup-reactor .shell::after{inset:5%;border-top-color:#168dff;border-bottom-color:#a5f7ff;animation-duration:3.5s;animation-direction:reverse}
+.startup-reactor .spark{position:absolute;width:48%;height:48%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 2%,#b9faff 7%,#39baff 25%,#0753a2 58%,#020b1a 78%);box-shadow:0 0 12px #fff,0 0 35px #168dff,0 0 85px #087bff;transform:scale(.02);opacity:0;animation:sparkIgnite 1.6s 1.15s cubic-bezier(.16,.8,.2,1) forwards}
+.startup-reactor .spark::after{content:"";position:absolute;inset:-28%;border:1px solid #7eeaff88;border-radius:50%;transform:rotateX(68deg);box-shadow:0 0 18px #168dff}
+.startup-readout{width:100%;min-height:78px;font:11px/1.9 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em;color:#8bdfff;text-align:left;border-left:1px solid #168dff88;padding:2px 0 2px 15px}
+.startup-readout div{opacity:0;animation:startupText .35s forwards}
+.startup-readout div:nth-child(1){animation-delay:1.55s}.startup-readout div:nth-child(2){animation-delay:2.15s}.startup-readout div:nth-child(3){animation-delay:2.75s}.startup-readout div:nth-child(4){animation-delay:3.35s}
+.startup-readout span{color:#72f5c7}
+.startup-progress{width:100%;height:2px;background:#16416b;margin-top:18px;overflow:hidden}
+.startup-progress::after{content:"";display:block;height:100%;width:0;background:#8af4ff;box-shadow:0 0 12px #39cfff;animation:startupLoad 3.8s .6s ease forwards}
+.startup-caption{font-size:10px;letter-spacing:.16em;color:#9ac9e8;margin-top:12px;opacity:0;animation:startupText .5s 3.6s forwards}
+.startup-skip{position:absolute;z-index:2;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));border:1px solid #4abfff77;border-radius:20px;background:#061a38aa;color:#bdefff;padding:9px 14px;font-size:11px;letter-spacing:.08em}
+@keyframes startupText{to{opacity:1}}
+@keyframes reactorWake{0%{transform:scale(.15) rotate(-35deg);opacity:0}65%{opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes sparkIgnite{0%{transform:scale(.02);opacity:0;filter:brightness(3)}65%{transform:scale(1.18);opacity:1}100%{transform:scale(1);opacity:1;filter:brightness(1)}}
+@keyframes reactorSpin{to{rotate:360deg}}
+@keyframes startupLoad{to{width:100%}}
+@keyframes startupScan{to{transform:translateY(35px)}}
+@media(prefers-reduced-motion:reduce){#startup *,#startup::before{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}}
+
+</style></head>
+<body data-state="idle"><div id="startup" role="dialog" aria-label="K.A.R.E.N. startup sequence" aria-live="polite">
+  <div class="startup-inner">
+    <div class="startup-mark">K.A.R.E.N.</div>
+    <div class="startup-sub">KNOWLEDGE · AUTOMATION · RECONNAISSANCE · EXECUTION NODE</div>
+    <div class="startup-reactor" aria-hidden="true"><div class="shell"></div><div class="spark"></div></div>
+    <div class="startup-readout">
+      <div>&gt; INITIALIZING CORE SYSTEMS <span>[ OK ]</span></div>
+      <div>&gt; CALIBRATING INTERFACE <span>[ OK ]</span></div>
+      <div>&gt; CHECKING AI CONNECTION <span>[ STANDBY ]</span></div>
+      <div>&gt; PERSONAL ASSISTANT READY <span>[ ONLINE ]</span></div>
+    </div>
+    <div class="startup-progress"></div>
+    <div class="startup-caption">BRINGING YOUR ASSISTANT ONLINE</div>
+  </div>
+  <button class="startup-skip" id="startupSkip" type="button">SKIP INTRO</button>
+</div>
+<main class="app">
+<header class="top"><div class="toprow"><span id="clock">--:--</span><span><span class="dot"></span><span id="connectionLabel">AI NOT LOADED</span></span></div><div class="brand">K.A.R.E.N.</div><div class="tag">KNOWLEDGE · AUTOMATION · RECONNAISSANCE · EXECUTION NODE</div></header>
+<section class="statusline" aria-live="polite"><div class="status" id="status">Good to see you, Mr Blake.</div><div class="hint" id="hint">K.A.R.E.N. is standing by.</div></section>
+<section class="stage" aria-label="Animated K.A.R.E.N. orb"><div class="ring"></div><div class="ring two"></div><div class="ring three"></div><div class="orb"><div class="core"></div></div><div class="wave"></div><div class="platform"></div><div class="orbstate" id="orbstate">SYSTEM IDLE</div></section>
+<div class="transcript" id="transcript">Tap the microphone or type a message to try the interface.</div>
+<div class="composer"><input id="message" type="text" maxlength="500" placeholder="Type a message to K.A.R.E.N.…" aria-label="Message"><button class="send" id="send">Send</button></div>
+<div class="quick"><button class="chip primary" id="connectBtn">Load On-Device AI</button><button class="chip" data-command="Give me a system status report.">System status</button><button class="chip" data-command="What can you do in this prototype?">Capabilities</button><button class="chip" data-command="Introduce yourself.">Introduce yourself</button></div>
+<section class="panel" id="settings"><h3>Interface settings</h3><div class="settingrow"><span>Voice output</span><select id="voiceToggle"><option value="on">On</option><option value="off">Off</option></select></div><div class="settingrow"><span>Speech rate</span><select id="rate"><option value="0.9">Relaxed</option><option value="1" selected>Normal</option><option value="1.1">Quick</option></select></div><div class="settingrow"><span>Recognition language</span><select id="language"><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option></select></div><p class="small">AI runs locally in this browser using a small open model. The first load downloads several hundred MB of model files and needs internet; the model is estimated to use about 580 MB of graphics memory. After caching, prompts are processed on this device. It is not GPT-6 and may be slower or less capable. No API key is used.</p></section>
+<div class="controls"><button class="control" id="settingsBtn" aria-label="Settings" title="Settings">⚙</button><div><button class="control mic" id="micBtn" aria-label="Start listening" title="Start listening">🎙</button><div class="label" id="micLabel">Tap to Speak</div></div><button class="control" id="demoBtn" aria-label="Voice demo" title="Voice demo">♫</button></div>
+<div class="footer">Always here for you, Mr Blake.</div></main>
+<script>
+const $=id=>document.getElementById(id),body=document.body;let recognition=null,listening=false,aiEngine=null,aiLoading=false;const voiceToggle=$('voiceToggle');const MODEL_ID='SmolLM2-360M-Instruct-q4f32_1-MLC';const chatHistory=[];const SYSTEM_PROMPT='You are K.A.R.E.N. (Knowledge, Automation, Reconnaissance & Execution Node), a concise, helpful assistant for Mr Blake. Be clear, calm, accurate, and honest about limitations. You are a small on-device language model with no live web access, no connected email, no calendar, no reminders, and no ability to control the phone. Never claim to have performed actions you cannot perform. Keep answers age-appropriate.';
+function setState(s){body.dataset.state=s;const c={idle:['K.A.R.E.N. is standing by.','Ready when you are, Mr Blake.','SYSTEM IDLE'],listening:['Listening…','I’m listening, Mr Blake.','LISTENING'],processing:['Processing…','Working through your request.','PROCESSING'],speaking:['Speaking…','K.A.R.E.N. is responding.','SPEAKING']}[s];$('status').textContent=c[0];$('hint').textContent=c[1];$('orbstate').textContent=c[2];$('micLabel').textContent=s==='listening'?'Tap to Stop':'Tap to Speak';$('micBtn').setAttribute('aria-label',s==='listening'?'Stop listening':'Start listening')}
+async function connectAI(){if(aiEngine||aiLoading)return;if(!window.isSecureContext){$('transcript').textContent='AI needs a secure browser context. Open the hosted HTTPS version of K.A.R.E.N. to continue.';return}if(!navigator.gpu){$('transcript').textContent='This Chrome session does not expose WebGPU, which this on-device AI needs. Try the latest Chrome and check WebGPU support.';return}aiLoading=true;$('connectBtn').disabled=true;$('connectBtn').textContent='Checking device…';$('connectionLabel').textContent='CHECKING AI';setState('processing');$('transcript').textContent='Checking whether this phone can run the local AI model…';try{const adapter=await navigator.gpu.requestAdapter();if(!adapter)throw new Error('No compatible graphics adapter was found.');$('connectBtn').textContent='Downloading AI…';const webllm=await import('https://esm.run/@mlc-ai/web-llm');aiEngine=await webllm.CreateMLCEngine(MODEL_ID,{initProgressCallback:(progress)=>{const msg=progress.text||'Preparing model…';$('transcript').textContent=msg;$('hint').textContent=msg;}});$('connectionLabel').textContent='ON-DEVICE AI READY';$('connectBtn').textContent='AI Connected';$('transcript').textContent='K.A.R.E.N. is connected to its on-device AI model. Ask a question.';setState('idle');$('hint').textContent='Local AI ready. Your prompts stay on this device.'}catch(err){aiEngine=null;$('connectionLabel').textContent='AI OFFLINE';$('connectBtn').textContent='Retry AI Connection';$('transcript').textContent='Could not start on-device AI: '+(err.message||String(err))+' If this page was opened as a downloaded file, it may need to be hosted over HTTPS.';setState('idle')}finally{aiLoading=false;$('connectBtn').disabled=false}}
+let responding=false;
+async function respond(text){
+  const prompt=text.trim();
+  if(!prompt||responding)return;
+  $('message').value='';
+  if(!aiEngine){$('transcript').textContent='AI is not loaded yet. Tap “Load On-Device AI” first.';return}
+  responding=true;
+  setState('processing');
+  $('transcript').textContent='You: '+prompt+'\\nK.A.R.E.N.: ';
+  $('hint').textContent='Generating…';
+  chatHistory.push({role:'user',content:prompt});
+  if(chatHistory.length>12)chatHistory.splice(0,2);
+  let answer='';
+  try{
+    const stream=await aiEngine.chat.completions.create({
+      messages:[{role:'system',content:SYSTEM_PROMPT},...chatHistory],
+      temperature:0.7,
+      max_tokens:220,
+      stream:true
+    });
+    for await (const chunk of stream){
+      const piece=chunk.choices?.[0]?.delta?.content;
+      if(piece){
+        answer+=piece;
+        $('transcript').textContent='You: '+prompt+'\\nK.A.R.E.N.: '+answer;
+        $('hint').textContent='Preparing your answer…';
+      }
+    }
+    answer=answer.trim();
+    if(!answer)throw new Error('The model returned an empty response.');
+    chatHistory.push({role:'assistant',content:answer});
+    speak(answer);
+  }catch(err){
+    chatHistory.pop();
+    $('transcript').textContent='AI response error: '+(err.message||String(err));
+    setState('idle');
+  }finally{
+    responding=false;
+  }
+}
+function speak(text){$('transcript').textContent=text;if(voiceToggle.value==='off'||!('speechSynthesis'in window)){setState('idle');return}setState('speaking');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=Number($('rate').value);u.onend=()=>setState('idle');u.onerror=()=>setState('idle');speechSynthesis.speak(u)}
+function stopListening(){if(recognition){try{recognition.stop()}catch(e){}}listening=false;$('micBtn').textContent='🎙';setState('idle')}
+function startListening(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('transcript').textContent='Voice input is not supported by this browser. Open this page in the latest Google Chrome and allow microphone access, or use the text box.';$('hint').textContent='Voice input unavailable in this browser.';setState('idle');return}if(location.protocol!=='https:'&&location.protocol!=='file:'&&location.hostname!=='localhost'){$('transcript').textContent='Microphone access requires a secure page (HTTPS). Open the hosted HTTPS version or use text input.';setState('idle');return}recognition=new SR();recognition.lang=$('language').value;recognition.interimResults=true;recognition.continuous=false;recognition.maxAlternatives=1;recognition.onstart=()=>{listening=true;$('micBtn').textContent='■';$('micBtn').title='Stop listening';setState('listening');$('transcript').textContent='I’m listening… Speak now.'};recognition.onresult=e=>{let text='';for(let i=e.resultIndex;i<e.results.length;i++)text+=e.results[i][0].transcript;$('transcript').textContent='You: '+text;if(e.results[e.results.length-1].isFinal){listening=false;$('micBtn').textContent='🎙';$('micBtn').title='Start listening';respond(text)}};recognition.onerror=e=>{listening=false;$('micBtn').textContent='🎙';$('micBtn').title='Start listening';const messages={'not-allowed':'Microphone permission was denied. In Chrome, open site settings for this page and allow Microphone.','service-not-allowed':'The browser speech service is blocked. Check Chrome permissions and try again.','audio-capture':'No working microphone was detected.',network:'The browser speech service could not connect. Check your internet connection.','no-speech':'No speech was detected. Tap the microphone and try speaking again.',aborted:'Voice input was stopped.'};$('transcript').textContent=(messages[e.error]||('Microphone issue: '+e.error+'.'))+' You can still type a message.';setState('idle')};recognition.onend=()=>{if(listening){listening=false;$('micBtn').textContent='🎙';$('micBtn').title='Start listening';setState('idle')}};try{recognition.start();$('transcript').textContent='Requesting microphone access…'}catch(e){$('transcript').textContent='Could not start voice input ('+(e.message||'browser error')+'). Check Chrome microphone permission, then try again.';setState('idle')}}
+$('connectBtn').addEventListener('click',connectAI);$('micBtn').addEventListener('click',()=>listening?stopListening():startListening());$('send').addEventListener('click',()=>respond($('message').value));$('message').addEventListener('keydown',e=>{if(e.key==='Enter')respond($('message').value)});document.querySelectorAll('[data-command]').forEach(b=>b.addEventListener('click',()=>respond(b.dataset.command)));$('settingsBtn').addEventListener('click',()=>$('settings').classList.toggle('show'));$('demoBtn').addEventListener('click',()=>speak(aiEngine?'Good evening, Mr Blake. K.A.R.E.N. on-device AI is online.':'Good evening, Mr Blake. Load the on-device AI model to begin chatting.'));
+$('clock').textContent=new Intl.DateTimeFormat([], {hour:'numeric',minute:'2-digit'}).format(new Date());setState('idle');
+(function startupSequence(){
+  const screen=$('startup'),skip=$('startupSkip');
+  if(!screen)return;
+  let finished=false;
+  const finish=()=>{
+    if(finished)return;
+    finished=true;
+    screen.classList.add('done');
+    window.setTimeout(()=>screen.remove(),1000);
+  };
+  skip.addEventListener('click',finish);
+  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.setTimeout(finish,reduced?450:5200);
+})();
+
+</script></body></html>
